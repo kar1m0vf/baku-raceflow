@@ -1,0 +1,13 @@
+element,part
+control,Координация
+log,Координация
+guide,Навигация
+choice,Навигация
+walk_s,Пешие подходы
+walk_i,Пешие подходы
+queue_s,Очереди
+queue_i,Очереди
+release_s,Очереди
+release_i,Очереди
+gate_s,Турникеты
+gate_i,Турникеты

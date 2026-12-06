@@ -1,0 +1,22 @@
+from,to,what,kind
+control,guide,Правило рекомендации,control
+guide,choice,Предложенная станция,information
+choice,walk_s,Фактическое направление к Сахилу,information
+choice,walk_i,Фактическое направление к Ичери-шехер,information
+choice,log,"Идентификатор зрителя, время входа и фактическое направление",information
+queue_s,control,Оценка длины очереди Сахила,information
+queue_i,control,Оценка длины очереди Ичери-шехер,information
+control,gate_s,Разрешённый режим входа Сахила,control
+control,gate_i,Разрешённый режим входа Ичери-шехер,control
+walk_s,queue_s,Прибывший зритель у Сахила,material
+walk_i,queue_i,Прибывший зритель у Ичери-шехер,material
+queue_s,release_s,Следующий ожидающий у входа Сахила,material
+queue_i,release_i,Следующий ожидающий у входа Ичери-шехер,material
+gate_s,release_s,Право занять свободный канал Сахила,resource
+gate_i,release_i,Право занять свободный канал Ичери-шехер,resource
+release_s,gate_s,Пассажир допущен к проходу на Сахиле,material
+release_i,gate_i,Пассажир допущен к проходу на Ичери-шехер,material
+gate_s,log,Идентификатор и отметки начала и конца прохода на Сахиле,information
+gate_i,log,Идентификатор и отметки начала и конца прохода на Ичери-шехер,information
+queue_s,log,События очереди и уходов на Сахиле,information
+queue_i,log,События очереди и уходов на Ичери-шехер,information

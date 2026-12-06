@@ -1,0 +1,65 @@
+@startuml structural
+skinparam backgroundColor white
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam component {
+  BackgroundColor #F3F8F7
+  BorderColor #38726F
+}
+skinparam package {
+  BackgroundColor #F8FBFB
+  BorderColor #92AFAD
+}
+skinparam ArrowColor #526B6F
+title Структурная декомпозиция Baku RaceFlow
+
+package "Координация" {
+  component "Правило оценки\nи выбора (control)" as control
+}
+package "Навигация" {
+  component "Канал подсказки\n(guide)" as guide
+  component "Узел выбора\n(choice)" as choice
+  guide -right-> choice : подсказка
+}
+package "Вход Сахила" as sahil {
+  component "Пеший подход\n(walk_s)" as walk_s
+  component "Зона ожидания\n(queue_s)" as queue_s
+  component "Регулятор допуска\n(release_s)" as release_s
+  component "Группа турникетов\n(gate_s)" as gate_s
+  walk_s -down-> queue_s
+  queue_s -down-> release_s
+  release_s -down-> gate_s
+  gate_s ..> release_s : <<resource>>
+}
+package "Вход Ичери-шехер" as icheri {
+  component "Пеший подход\n(walk_i)" as walk_i
+  component "Зона ожидания\n(queue_i)" as queue_i
+  component "Регулятор допуска\n(release_i)" as release_i
+  component "Группа турникетов\n(gate_i)" as gate_i
+  walk_i -down-> queue_i
+  queue_i -down-> release_i
+  release_i -down-> gate_i
+  gate_i ..> release_i : <<resource>>
+}
+package "Учёт результатов" {
+  component "Журнал событий\nи исходов (log)" as log
+}
+
+control -right-> guide : правило
+choice -down-> sahil : направление
+choice -down-> icheri : направление
+choice ..> log : начало учёта
+sahil ..> control : очередь
+icheri ..> control : очередь
+control ..> sahil : режим
+control ..> icheri : режим
+sahil -down-> log : события
+icheri -down-> log : события
+
+legend bottom
+Стрелки между станционными контурами и общими частями агрегированы.
+<<resource>> — право занять свободный канал. Точные типы и концы потоков — в links.csv.
+endlegend
+@enduml
