@@ -1,0 +1,34 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam ArrowColor #385456
+skinparam nodesep 44
+skinparam ranksep 36
+skinparam component {
+  BackgroundColor #F7FBFA
+  BorderColor #244A4C
+  Style rectangle
+}
+
+actor "Зрители" as Spectators
+actor "Обычные пассажиры" as Riders
+rectangle "Доступ к двум станциям метро" as System {
+  component "Пост координации" as Control
+  component "Навигация" as Guidance
+  component "Пешеходные\nподходы" as Paths
+  component "Зоны очереди" as Queues
+  component "Турникетные группы" as Gates
+  Control -left-> Guidance : правило
+  Guidance -down-> Paths : рекомендация
+  Paths -down-> Queues : поток людей
+  Queues -right-> Gates : начало прохода
+  Gates ..> Queues : свободный канал
+  Queues ..> Control : оценки очередей
+  Control -down..> Gates : режим работы
+}
+rectangle "Метро после входа" as Downstream
+Spectators -down-> Guidance : вход зрителей
+Riders --> Queues : фоновый поток
+Gates -down-> Downstream : завершённый проход
+@enduml

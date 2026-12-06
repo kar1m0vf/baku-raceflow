@@ -1,0 +1,5 @@
+OK  python 3.12.16
+OK  numpy 2.2.6, sample mean = 1.9954
+OK  scipy 1.15.3, fitted scale = 1.9954
+OK  simpy 4.1.1, final clock = 12
+OK  matplotlib 3.10.3, wrote experiments/runs/install_check.png

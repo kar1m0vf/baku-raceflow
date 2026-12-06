@@ -1,0 +1,6 @@
+Source: https://admin.opendata.az/dataset/66051a52-1172-4c59-8ea2-1062562c991f/resource/01d12a6f-c4d9-4bb3-a0e2-01b244ca9c00/download/passenger-2026.csv
+Raw SHA-256: 2de51d7f2c35e55063c53e36855db49595609c1680c1dd17253938388ee075b5
+Station | 2026-09-12 | 2026-09-19 | 2026-09-26 (race) | vs prior Saturday mean
+Sahil | 19027 | 20464 | 23066 | +16.8%
+İçərişəhər | 14674 | 15633 | 26724 | +76.4%
+Units: station entries per calendar day. Comparison is descriptive.
