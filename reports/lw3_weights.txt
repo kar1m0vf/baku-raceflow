@@ -1,0 +1,7 @@
+Reciprocal matrix: OK
+  spectator_p90        0.4286
+  ordinary_queue_p90   0.4286
+  navigation_cost      0.1429
+lambda_max  3.0000
+CI          0.0000
+CR          0.0000  ACCEPTABLE

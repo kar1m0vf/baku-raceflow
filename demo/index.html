@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивное сравнение маршрутов к Бакинскому метро после финиша гонки.">
+  <meta name="theme-color" content="#f2f6f4">
+  <title>Baku RaceFlow — после финиша</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="geometry.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="./" aria-label="Baku RaceFlow">
+        <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#143f36"/><path d="M8 23h5l5-12h8m-7 12h7M8 11h4" fill="none" stroke="#a6ecc7" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Baku <strong>RaceFlow</strong></span>
+      </a>
+      <a class="source" href="https://github.com/kar1m0vf/baku-raceflow">Проект на GitHub</a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1>После финиша</h1>
+        <p>Сравни, как зрители добираются до двух станций метро после гонки.</p>
+      </div>
+      <span class="mode">Демонстрационные данные</span>
+    </div>
+    <div class="workspace">
+      <section class="map-panel" aria-labelledby="map-title">
+        <div class="panel-title">
+          <h2 id="map-title">Маршруты к метро</h2>
+          <span id="play-status">Готово к запуску</span>
+        </div>
+        <div class="map" id="map">
+          <canvas id="traffic" width="1336" height="848" aria-hidden="true"></canvas>
+          <span class="sea-label" aria-hidden="true">Каспийское море</span>
+          <span id="origin" class="origin-pin"><i></i> Старт зрителей</span>
+          <button type="button" class="station sahil" data-station="sahil" aria-pressed="true">
+            <span class="station-symbol" aria-hidden="true">М</span>
+            <span><strong>Сахил</strong><small id="label-sahil">0 в очереди</small></span>
+          </button>
+          <button type="button" class="station icheri" data-station="icheri" aria-pressed="false">
+            <span class="station-symbol" aria-hidden="true">М</span>
+            <span><strong>Ичери-шехер</strong><small id="label-icheri">0 в очереди</small></span>
+          </button>
+          <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+        </div>
+        <div class="playback">
+          <button class="play" id="play" type="button">Запустить</button>
+          <button id="reset" class="reset" type="button" aria-label="Сначала" title="Сначала">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7 7 0 1 1 1.8 6M5 11V6m0 5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <input type="range" id="timeline" min="0" max="105" value="0" step="0.1" aria-label="Минута сценария">
+          <output id="clock" for="timeline">00:00 / 105:00</output>
+        </div>
+        <div class="station-detail">
+          <strong id="station-name">Сахил</strong>
+          <span id="station-detail">В пути 0 · в очереди 0 · прошли 0</span>
+        </div>
+      </section>
+      <aside class="controls" aria-label="Сценарий и результаты">
+        <section class="scenario">
+          <h2 id="scenario-title">Сценарий</h2>
+          <fieldset aria-labelledby="scenario-title">
+            <label class="option">
+              <input type="radio" name="strategy" value="nearest" checked>
+              <span><strong>Ближайшая станция</strong><small>Один маршрут для всех зрителей</small></span>
+            </label>
+            <label class="option">
+              <input type="radio" name="strategy" value="split">
+              <span><strong>Фиксированное разделение</strong><small>Часть зрителей идёт ко второй станции</small></span>
+            </label>
+            <label class="option">
+              <input type="radio" name="strategy" value="adaptive">
+              <span><strong>С учётом очереди</strong><small>Сравнивается путь пешком и ожидание</small></span>
+            </label>
+          </fieldset>
+          <div class="demand-heading"><label for="demand">Зрители за первый час</label><output id="demand-value" for="demand">180</output></div>
+          <input id="demand" type="range" min="60" max="300" step="20" value="180">
+          <div class="range-labels" aria-hidden="true"><span>60</span><span>300</span></div>
+        </section>
+        <section class="metrics" aria-labelledby="metrics-title">
+          <h2 id="metrics-title">Итог сценария</h2>
+          <dl>
+            <div><dt>Время зрителей до входа <span title="90-й процентиль">p90</span></dt><dd id="spectator-metric">—</dd></div>
+            <div><dt>Ожидание обычных пассажиров <span title="90-й процентиль">p90</span></dt><dd id="ordinary-metric">—</dd></div>
+            <div><dt>Расходы на навигацию</dt><dd id="cost-metric">—</dd></div>
+            <div><dt>Зрители, прошедшие за 45 мин</dt><dd id="coverage-metric">—</dd></div>
+          </dl>
+          <p>p90 — время, в которое укладываются 90% участников. У зрителей — среди вошедших за 45 минут.</p>
+        </section>
+      </aside>
+    </div>
+    <footer class="note">Карта основана на OpenStreetMap. Точка старта, параметры очередей и расходы заданы для демонстрации. Итоги рассчитываются в браузере.</footer>
+  </main>
+</body>
+</html>

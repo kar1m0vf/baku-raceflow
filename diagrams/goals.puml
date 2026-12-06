@@ -1,0 +1,36 @@
+@startmindmap
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+<style>
+mindmapDiagram {
+  node {
+    BackgroundColor #F3F8F7
+    LineColor #87AEAA
+    FontColor #172E2E
+    FontSize 15
+    RoundCorner 10
+    Padding 10
+  }
+  :depth(0) {
+    BackgroundColor #164B49
+    LineColor #164B49
+    FontColor #FFFFFF
+    FontStyle bold
+  }
+  :depth(1) {
+    BackgroundColor #DCEEEB
+    FontStyle bold
+  }
+}
+</style>
+* G0  Своевременный вход\nпри доступных подходах\nи ограниченных расходах
+** G1  Своевременный доступ\nдля зрителей
+*** G1.1  p90 до входа ≤ 20 мин
+*** G1.2  ≥ 98% когорты за 45 мин
+** G2  Короткое ожидание\nобычных пассажиров
+*** G2.1  p90 ожидания ≤ 8 мин
+** G3  Расходы в пределах\nсметы организатора
+*** G3.1  ≤ 500 AZN за событие
+** G4  Доступный сквозной\nпроход для пешеходов
+*** G4.1  До 5 мин помех
+@endmindmap

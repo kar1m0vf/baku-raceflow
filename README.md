@@ -2,7 +2,7 @@
 
 **Модель доступа к станциям метро после Гран-при Азербайджана.** Может ли указатель на более далёкую станцию сэкономить время, если очередь у ближайшей растёт?
 
-[ЛР №1. Описание системы](reports/lw1.md) · [ЛР №2. Декомпозиция](reports/lw2.md) · [Реестр допущений](assumptions.md)
+[ЛР №1. Описание системы](reports/lw1.md) · [ЛР №2. Декомпозиция](reports/lw2.md) · [ЛР №3. Дерево целей](reports/lw3.md) · [Реестр допущений](assumptions.md)
 
 ## Граница исследования
 
@@ -43,3 +43,14 @@ python -X utf8 experiments/analysis/race_day_counts.py --download
 python -X utf8 cut.py links.csv assignment-a.csv
 python -X utf8 cut.py links.csv assignment-b.csv
 ```
+
+## Цели и веб-демо
+
+ЛР №3 задала показатели времени для зрителей и остальных пассажиров, лимит затрат и условия доступности подходов. [Дерево целей](diagrams/goals.png) · [Матрица вариантов](morphology.csv) · [Результат расчёта весов](reports/lw3_weights.txt).
+
+```bash
+python -X utf8 weights.py weights.csv
+python -m http.server 8000 --directory demo
+```
+
+Откройте `http://localhost:8000` для запуска кликабельной карты. Выберите стратегию, измените число зрителей и запустите прогон. Время, мощности и расходы — параметры учебного прототипа. Данные картографической основы и геометрии принадлежат участникам [OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright).
