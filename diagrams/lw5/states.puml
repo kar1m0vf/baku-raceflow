@@ -1,0 +1,29 @@
+@startuml
+skinparam defaultFontName "DejaVu Sans"
+skinparam shadowing false
+skinparam stateBorderColor #164B49
+skinparam stateBackgroundColor #EDF7F4
+skinparam arrowColor #315D59
+
+state "Тип пассажира" as Entry <<choice>>
+state "В пути" as Walking
+state "В очереди" as Queued
+state "В турникете" as InGate
+state "Прошёл" as Passed
+state "Ушёл" as Left
+
+[*] --> Entry : T01
+Entry --> Walking : T02 [зритель]
+Entry --> Queued : T03 [обычный]
+Walking --> Queued : T04 Дошёл до очереди
+Queued --> InGate : T05 Выделен канал
+Queued --> Left : T06 Истёк срок\n[канал не выдан]
+InGate --> Passed : T07 Завершил проход\n/ освободить канал
+Passed --> [*] : T08
+Left --> [*] : T09
+
+note right of Queued
+  В совпавший момент
+  допуск обрабатывается раньше ухода.
+end note
+@enduml

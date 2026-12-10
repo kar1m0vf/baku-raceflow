@@ -1,0 +1,37 @@
+@startuml
+skinparam defaultFontName "DejaVu Sans"
+skinparam shadowing false
+skinparam sequenceArrowColor #315D59
+skinparam participantBorderColor #164B49
+skinparam participantBackgroundColor #EDF7F4
+skinparam sequenceLifeLineBorderColor #637C79
+hide footbox
+
+actor "Зритель" as Viewer
+participant "Очередь и допуск" as Queue
+participant "Один турникет" as Gate
+participant "Журнал" as Ledger
+
+note over Viewer: t = 0. Старт, ходьба 5 мин
+Queue -> Gate : t = 4. Обычный пассажир\nзанимает канал
+activate Gate #F1E0B7
+Viewer -> Queue : t = 5. Встать в очередь
+activate Queue #DDF0EB
+note over Viewer,Queue
+  Терпение 2 мин.
+  Ожидание до t = 7.
+end note
+Gate --> Queue : t = 7. Проход завершён\nКанал свободен
+deactivate Gate
+Queue -> Gate : t = 7. Допуск зрителя\nраньше обработки ухода
+activate Gate #C3E9DE
+Queue --> Viewer : Допущен после\nожидания 2 мин
+deactivate Queue
+Gate --> Queue : t = 9. Зритель прошёл\nКанал свободен
+deactivate Gate
+Gate ->> Ledger : t = 11. Доставить исход\nс отметкой t = 9
+note over Gate,Ledger
+  Полное время 9 мин.
+  Запись не удерживает канал.
+end note
+@enduml

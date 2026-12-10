@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+skinparam defaultFontName "DejaVu Sans"
+skinparam shadowing false
+skinparam actorBorderColor #164B49
+skinparam usecaseBorderColor #164B49
+skinparam usecaseBackgroundColor #EDF7F4
+skinparam packageStyle rectangle
+
+actor "Зритель" as Viewer
+actor "Обычный\nпассажир" as Rider
+actor "Метрополитен" as Metro
+actor "Организатор" as Organizer
+actor "Хронометраж\nгонки" as Clock <<external>>
+
+rectangle "Baku RaceFlow\nОт точки выбора или входа в очередь до прохода и учёта исхода" {
+    usecase "Получить рекомендацию\nпо станции входа" as Recommend
+    usecase "Войти в метро через\nобщую очередь" as Enter
+    usecase "Задать допустимый\nрежим входов" as SetMode
+    usecase "Оценить доступ к метро\nза первый час" as Assess
+}
+
+Viewer -- Recommend
+Viewer -- Enter
+Rider -- Enter
+SetMode -- Metro
+Assess -- Metro
+Assess -- Organizer
+Clock -- Assess : отмечает финиш
+@enduml

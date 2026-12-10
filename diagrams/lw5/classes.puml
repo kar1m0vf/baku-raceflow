@@ -1,0 +1,50 @@
+@startuml
+skinparam defaultFontName "DejaVu Sans"
+skinparam shadowing false
+skinparam classBorderColor #164B49
+skinparam classBackgroundColor #EDF7F4
+skinparam classAttributeIconSize 0
+hide circle
+hide empty methods
+
+class "Пассажир" as Passenger {
+    номер : Identifier
+    группа : зритель или обычный
+    старт : мин
+    категория ходьбы : обычная или сниженная
+    следует подсказке : да или нет
+    прибытие к очереди : мин
+    начало прохода : мин
+    конец прохода : мин
+    исход : в процессе, прошёл или ушёл
+}
+
+class "Вход станции" as StationAccess {
+    станция : Сахил или Ичери-шехер
+}
+
+class "Станционная очередь" as StationQueue {
+    дисциплина : FIFO, затем номер
+    предел терпения : мин или без ухода
+}
+
+class "Турникетная группа" as GatePool {
+    активные каналы : каналы
+}
+
+StationAccess "1" *-- "1" StationQueue : свой порядок допуска
+StationAccess "1" *-- "1" GatePool : своя группа каналов
+Passenger "0..*" -- "0..1" StationAccess : станция маршрута
+Passenger "0..*" -- "0..1" StationQueue : ожидает сейчас
+Passenger "0..*" -- "0..1" GatePool : занимает канал сейчас
+
+note right of GatePool
+  Один пассажир на канал.
+  Занятых не больше активных.
+end note
+note right of Passenger
+  Ходьба и принятие подсказки
+  относятся к зрителю.
+  Отметки появляются по ходу пути.
+end note
+@enduml

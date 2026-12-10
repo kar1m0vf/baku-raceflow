@@ -1,0 +1,66 @@
+@startuml
+skinparam defaultFontName "DejaVu Sans"
+skinparam shadowing false
+skinparam classBorderColor #164B49
+skinparam classBackgroundColor #EDF7F4
+skinparam classAttributeIconSize 0
+skinparam arrowColor #315D59
+hide circle
+hide empty members
+
+class RaceFlow <<block>> {
+    -- values --
+    warmupMin : мин = 30 (предв.)
+    cohortWindowMin : мин = 60
+    horizonMin : мин = 105
+    replicationPairs : пары = 20 (предв.)
+}
+class RouteControl <<block>> {
+    -- values --
+    strategy : перечисление = А / Б / В
+}
+class Navigation <<block>> {
+    -- values --
+    spectatorCount : чел = по сценарию
+    profileBinMin : мин = 15
+    profileWeights : доля[4] = по сценарию
+    reducedSpeedShare : доля = по сценарию
+    followShare : доля = по категории
+}
+class StationAccess <<block>> {
+    -- values --
+    ordinaryRate : чел/мин = подбор в ЛР6
+}
+class WalkApproach <<block>> {
+    -- values --
+    walkShape : безразм. = подбор в ЛР6
+    walkScaleMin : мин = подбор в ЛР6
+}
+class StationQueue <<block>> {
+    -- values --
+    discipline : перечисление = FIFO + номер
+    patienceMin : мин = сценарий или без ухода
+}
+class Admission <<block>> {
+}
+class GatePool <<block>> {
+    -- values --
+    activeGates : каналы = по сценарию, ≥ 1
+    serviceShape : безразм. = подбор в ЛР6
+    serviceScaleMin : мин = подбор в ЛР6
+}
+class OutcomeLedger <<block>> {
+    -- values --
+    spectatorDeadlineMin : мин = 45
+    ordinaryDeadlineMin : мин = 30
+}
+
+RaceFlow "1" *-- "1" RouteControl : координация
+RaceFlow "1" *-- "1" Navigation : навигация
+RaceFlow "1" *-- "2" StationAccess : входы станций
+RaceFlow "1" *-- "1" OutcomeLedger : учёт
+StationAccess "1" *-- "1" WalkApproach : подход
+StationAccess "1" *-- "1" StationQueue : очередь
+StationAccess "1" *-- "1" Admission : допуск
+StationAccess "1" *-- "1" GatePool : турникеты
+@enduml

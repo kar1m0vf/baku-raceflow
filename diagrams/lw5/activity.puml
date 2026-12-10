@@ -1,0 +1,39 @@
+@startuml
+skinparam defaultFontName "DejaVu Sans"
+skinparam shadowing false
+skinparam activityBackgroundColor #EDF7F4
+skinparam activityBorderColor #164B49
+skinparam swimlaneBorderColor #CADCD8
+skinparam swimlaneTitleBackgroundColor #DCECE8
+skinparam swimlaneTitleFontColor #164B49
+
+|Пассажир|
+start
+:Шаг 1. Номер и старт;
+if (Зритель?) then ([да])
+    |Навигация|
+    :Шаг 2. Рассчитать\nподсказку А, Б или В;
+    |Пассажир|
+    :Принять подсказку\nили идти к ближайшей;
+    :Шаг 3. Дойти до станции;
+else ([нет])
+    :Направиться к очереди\nизвестной станции;
+endif
+
+|Станционный контур|
+:Шаг 4. Встать в FIFO-очередь;
+:ЖДЁТ допуска или\nистечения терпения;
+
+if (Канал выделен?) then ([да])
+    :Шаг 5. ЗАНИМАЕТ канал\nи выходит из очереди;
+    :Проходит турникет;
+    :ОСВОБОЖДАЕТ канал\nпо завершении прохода;
+else ([истёк срок])
+    :Исключить ушедшего\nиз очереди;
+endif
+
+|Учёт|
+:Шаг 6. Отправить исход\nбез ожидания журнала;
+:Учесть время события\nи личный срок зрителя;
+stop
+@enduml

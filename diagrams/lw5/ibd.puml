@@ -1,0 +1,76 @@
+@startuml ibd-system
+skinparam defaultFontName "DejaVu Sans"
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam componentBorderColor #164B49
+skinparam componentBackgroundColor #EDF7F4
+skinparam arrowColor #315D59
+
+rectangle "Внешний контекст" as Context
+rectangle "Приток зрителей" as Viewers
+rectangle "Обычные пассажиры" as Commuters
+rectangle "Выход из системы" as Exit
+rectangle "Метрополитен и организатор" as Users
+
+frame "ibd [Baku RaceFlow]" {
+    component "control : RouteControl" as Control
+    component "guide : Navigation" as Guide
+    component "sahil : StationAccess" as Sahil
+    component "icheri : StationAccess" as Icheri
+    component "log : OutcomeLedger" as Ledger
+}
+
+Context --> Control : RunContext
+Viewers --> Guide : Passenger
+Control --> Guide : RoutePolicy
+Control --> Sahil : GateMode
+Control --> Icheri : GateMode
+Sahil ..> Control : StationSnapshot
+Icheri ..> Control : StationSnapshot
+Guide --> Sahil : Passenger
+Guide --> Icheri : Passenger
+Commuters --> Sahil : Passenger
+Commuters --> Icheri : Passenger
+Guide ..> Ledger : OutcomeEvent [старт зрителя]
+Sahil ..> Ledger : OutcomeEvent
+Icheri ..> Ledger : OutcomeEvent
+Sahil --> Exit : Passenger [физический исход]
+Icheri --> Exit : Passenger [физический исход]
+Ledger --> Users : AccessSummary
+@enduml
+
+@startuml ibd-station
+skinparam defaultFontName "DejaVu Sans"
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam componentBorderColor #164B49
+skinparam componentBackgroundColor #EDF7F4
+skinparam arrowColor #315D59
+
+rectangle "Зрители из навигации" as Spectator
+rectangle "Обычные пассажиры" as Commuter
+rectangle "control : RouteControl" as Control
+rectangle "log : OutcomeLedger" as Ledger
+rectangle "Выход из контура" as Exit
+
+frame "ibd [StationAccess]\nОдинаковая структура для Сахила и Ичери-шехер" {
+    component "walk : WalkApproach" as Walk
+    component "queue : StationQueue" as Queue
+    component "admission : Admission" as Admission
+    component "gates : GatePool" as Gates
+}
+
+Spectator --> Walk : Passenger
+Commuter --> Queue : Passenger
+Walk --> Queue : Passenger
+Queue --> Admission : Passenger [первый FIFO]
+Gates -[#B17320]-> Admission : AdmissionRight\n<<конкуренция>>
+Admission --> Gates : Passenger [допущен]
+Control --> Gates : GateMode
+Queue ..> Ledger : OutcomeEvent [прибыл или ушёл]
+Gates ..> Ledger : OutcomeEvent [допущен или прошёл]
+Queue ..> Control : QueueStatus
+Gates ..> Control : GateStatus
+Queue --> Exit : Passenger [ушёл]
+Gates --> Exit : Passenger [прошёл]
+@enduml
