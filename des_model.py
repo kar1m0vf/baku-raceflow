@@ -212,10 +212,11 @@ class Station:
 
 
 class Model:
-    def __init__(self, settings, capture):
+    def __init__(self, settings, capture, route_rule):
         self.settings = settings
         self.env = simpy.Environment(initial_time=-settings.warmup_min)
         self.capture = capture
+        self.route_rule = route_rule
         self.stations = tuple(Station(self, count) for count in settings.capacity)
         self.passengers = []
         self.snapshots = []
@@ -275,9 +276,12 @@ class Model:
         self.log(person, "entered")
         zero_walk = False
         if plan.spectator:
-            person.station = recommend(
-                self.settings, plan.reduced_speed, plan.follow, rank, *self.station_counts(),
-            )
+            if self.route_rule is None:
+                person.station = recommend(
+                    self.settings, plan.reduced_speed, plan.follow, rank, *self.station_counts(),
+                )
+            else:
+                person.station = self.route_rule(self.settings, plan, rank, self.station_counts(), self.env.now)
             self.transition(person, "T02", "walking")
             walk = plan.walk_min[person.station]
             zero_walk = walk == 0
@@ -294,8 +298,8 @@ class Model:
         self.mark(person, "T08", "end")
 
 
-def simulate(settings, plans, *, capture=False):
-    model = Model(settings, capture)
+def simulate(settings, plans, *, capture=False, route_rule=None):
+    model = Model(settings, capture, route_rule)
     known = set()
     rank = 0
     for plan in sorted(plans, key=lambda p: (p.start_min, p.number)):

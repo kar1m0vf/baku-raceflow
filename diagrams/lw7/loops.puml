@@ -1,0 +1,32 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam rectangleBackgroundColor #E7F4F0
+skinparam rectangleBorderColor #184F45
+left to right direction
+rectangle "Людей у входов" as q
+rectangle "Давление очереди" as p
+rectangle "Воспринимаемое\nдавление" as s
+rectangle "Запрос резерва" as r
+rectangle "Открытые каналы" as g
+rectangle "Эффективная\nмощность" as c
+rectangle "Темп прохода" as o
+rectangle "Приток" as a
+rectangle "Канало-минуты резерва" as cost
+a --> q : +
+q --> p : +
+p --> s : + / задержка 3 мин
+s --> r : +
+r --> g : + / задержка 6 мин
+g --> c : +
+c --> o : +
+o --> q : −
+p --> c : −
+q --> o : + при свободной мощности
+g --> cost : +
+note bottom of r
+ B1 Раскрытие резерва, 1 минус
+ R1 Помехи при скученности, 2 минуса
+ B2 Исчерпание очереди, 1 минус
+end note
+@enduml

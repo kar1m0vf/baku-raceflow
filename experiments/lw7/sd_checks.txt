@@ -1,0 +1,4 @@
+E1 PASS: zero arrivals, residual Q=7.831e-57
+E2 PASS: zero gates, Q=8400.00, completed=0
+E3 PASS: demand x100, pressure clipped at 6, gates=10.0000
+E4 PASS: +1% retained, Q=63.6300, expected=63.6300

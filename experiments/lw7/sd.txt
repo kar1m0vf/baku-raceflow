@@ -1,0 +1,5 @@
+Equilibrium Q=63.00, open=6.00, signal=1.00, L/lambda=0.750 min
+baseline peak=63.00@0.00 end=63.00 peak_open=6.00 extra_gate_min=0.00 lag=— overshoot=0.00 cap=False balance=0.00e+00 step_error=0.0000%
+fixed    peak=2955.33@100.00 end=2955.33 peak_open=6.00 extra_gate_min=0.00 lag=— overshoot=0.00 cap=True balance=1.71e-10 step_error=0.0006%
+planned  peak=94.50@45.50 end=94.50 peak_open=10.00 extra_gate_min=336.00 lag=0.00 overshoot=3.68 cap=False balance=1.82e-12 step_error=0.0000%
+reactive peak=123.83@26.38 end=94.50 peak_open=7.69 extra_gate_min=113.03 lag=5.12 overshoot=1.36 cap=False balance=2.73e-12 step_error=0.0000%

@@ -1,0 +1,21 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam rectangleBackgroundColor #E7F4F0
+skinparam rectangleBorderColor #184F45
+left to right direction
+cloud "Вход" as src
+rectangle "Люди у входов Q\nчел." as q
+cloud "Выход" as sink
+rectangle "Открытые каналы G\nканалы" as g
+rectangle "Воспринятое давление S\nбезразмерное" as s
+rectangle "Поступили A\nчел." as a
+rectangle "Прошли D\nчел." as d
+src --> q : λ · чел./мин
+q --> sink : u · чел./мин
+src --> a : λ · чел./мин
+sink --> d : u · чел./мин
+q ..> s : (P − S)/3 · мин⁻¹
+s ..> g : (Gцель − G)/6 · каналов/мин
+g ..> q : через ограничение u
+@enduml

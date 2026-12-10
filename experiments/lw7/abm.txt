@@ -1,0 +1,16 @@
+FIFO equivalence: 38418 identical transitions plus all station snapshots
+DES/ABM balance 7084 = 7083 exits + 1 inside; L=351.9377; lambda=52.4741; clipped W=6.7069
+Drained FIFO reference: L=0.875, lambda=0.375, W=2.333333, residual=0
+DES reference: 18.972 ± 0.143 | 12.141 ± 0.214 | 100.000 ± 0.000 | 52.284 ± 3.744
+alpha=0.6: 22.412 ± 0.272 | 15.990 ± 0.307 | 100.000 ± 0.000 | 66.156 ± 2.643
+alpha=0.8: 21.179 ± 0.267 | 14.624 ± 0.313 | 100.000 ± 0.000 | 65.331 ± 2.578
+alpha=1: 20.851 ± 0.296 | 14.244 ± 0.347 | 100.000 ± 0.000 | 76.574 ± 2.889
+alpha=1.2: 18.958 ± 0.293 | 12.126 ± 0.366 | 100.000 ± 0.000 | 66.647 ± 3.006
+alpha=1.4: 18.538 ± 0.160 | 11.602 ± 0.245 | 100.000 ± 0.000 | 71.868 ± 3.190
+alpha=1.6: 18.403 ± 0.184 | 11.331 ± 0.313 | 100.000 ± 0.000 | 78.686 ± 2.020
+Single calibration target: viewer p90=18.972; selected alpha=1.2
+Columns: viewer p90 min | ordinary p90 min | coverage % | largest one-minute share jump pp
+Fresh display: 18.337 ± 0.144 | 11.377 ± 0.222 | 100.000 ± 0.000 | 55.286 ± 4.950
+Delayed minus DES: -0.014 ± 0.240 | -0.015 ± 0.285 | 0.000 ± 0.000 | 14.363 ± 4.483
+Fresh minus delayed: -0.621 ± 0.240 | -0.749 ± 0.262 | 0.000 ± 0.000 | -11.360 ± 6.221
+Manual update scenario: 2 displays × (120−20) extra updates × 0.25 staff-min = 50 staff-min
