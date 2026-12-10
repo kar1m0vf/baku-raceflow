@@ -1,0 +1,69 @@
+{
+  "seed": 4101,
+  "settings": {
+    "strategy": "C",
+    "capacity": [
+      3,
+      3
+    ],
+    "walk_means_min": [
+      [
+        5.5,
+        13.0
+      ],
+      [
+        7.0,
+        16.5
+      ]
+    ],
+    "gate_means_min": [
+      0.05018333333333334,
+      0.05018333333333334
+    ],
+    "warmup_min": 30.0,
+    "window_min": 60.0,
+    "stop_min": 105.0,
+    "spectator_deadline_min": 45.0,
+    "ordinary_deadline_min": 30.0
+  },
+  "metrics": {
+    "spectator_p90_min": 18.64999716217931,
+    "spectator_coverage_45": 1.0,
+    "spectators": 3000,
+    "spectators_on_time": 3000,
+    "spectators_left": 0,
+    "ordinary": {
+      "p90_wait_min": 12.03556729077697,
+      "coverage_30": 1.0,
+      "cohort_size": 1913,
+      "admitted": 1913
+    },
+    "stations": {
+      "Sahil": {
+        "queue_max": 809,
+        "busy_gate_minutes": 171.26281786114026,
+        "utilisation": 0.951460099228557,
+        "p90_wait_min": 12.475987295407826,
+        "coverage_30": 1.0,
+        "cohort_size": 1410,
+        "admitted": 1410
+      },
+      "Icherisheher": {
+        "queue_max": 11,
+        "busy_gate_minutes": 69.68728260403006,
+        "utilisation": 0.3871515700223892,
+        "p90_wait_min": 0.028789464520940555,
+        "coverage_30": 1.0,
+        "cohort_size": 503,
+        "admitted": 503
+      }
+    },
+    "population": {
+      "walking": 0,
+      "queued": 0,
+      "in_gate": 1,
+      "passed": 7083,
+      "left": 0
+    }
+  }
+}

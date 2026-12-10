@@ -1,0 +1,15 @@
+Baku RaceFlow — public-source proxy calibration
+Background: conditional Poisson counts per 30 min; no event-level gaps available
+Copley     Pearson=964.837, df=50, dispersion=19.297, p_boot=0.0005, REJECT count model
+Arlington  Pearson=377.145, df=50, dispersion=7.543, p_boot=0.0005, REJECT count model
+  [-30,  0) min  Copley=21.755/min  Arlington= 8.624/min
+  [  0, 30) min  Copley=21.712/min  Arlington= 8.409/min
+  [ 30, 60) min  Copley=23.818/min  Arlington= 8.509/min
+  [ 60, 90) min  Copley=22.809/min  Arlington= 8.291/min
+  [ 90,120) min  Copley=18.118/min  Arlington= 7.642/min
+
+Service: positive gamma, location fixed at zero; AD bootstraps re-fit parameters
+card n=40, mean=3.011 s, sd=0.165 s, gamma(shape=344.5661, scale=0.00874 s), AD=1.3202, p_boot=0.0035, REJECT
+code n=40, mean=3.363 s, sd=0.236 s, gamma(shape=205.5689, scale=0.01636 s), AD=0.7330, p_boot=0.0530, do not reject
+Transfer: MBTA Copley -> Sahil; Arlington -> Icherisheher; busiest complete day 2025-10-25
+Service transfer: Wang Table S1 card sample -> both stations; QR fit is diagnostic

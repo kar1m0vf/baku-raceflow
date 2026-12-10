@@ -2,7 +2,7 @@
 
 **Модель доступа к станциям метро после Гран-при Азербайджана.** Может ли указатель на более далёкую станцию сэкономить время, если очередь у ближайшей растёт?
 
-[ЛР №1. Описание системы](reports/lw1.md) · [ЛР №2. Декомпозиция](reports/lw2.md) · [ЛР №3. Дерево целей](reports/lw3.md) · [ЛР №4. Концептуальная модель](reports/lw4.md) · [ЛР №5. UML и SysML](reports/lw5.md) · [Реестр допущений](assumptions.md)
+[ЛР №1. Описание системы](reports/lw1.md) · [ЛР №2. Декомпозиция](reports/lw2.md) · [ЛР №3. Дерево целей](reports/lw3.md) · [ЛР №4. Концептуальная модель](reports/lw4.md) · [ЛР №5. UML и SysML](reports/lw5.md) · [ЛР №6. Симуляция](reports/lw6.md) · [Реестр допущений](assumptions.md)
 
 ## Граница исследования
 
@@ -66,3 +66,20 @@ python -m http.server 8000 --directory demo
 ```sh
 plantuml -failfast2 -charset UTF-8 -tsvg -o /tmp/raceflow-lw5 diagrams/lw5/*.puml
 ```
+
+## Дискретно-событийная модель SimPy
+
+ЛР №6 сравнивает три правила направления зрителей и от одного до четырёх активных турникетов на каждую станцию. Интенсивности фона оценены на данных Бостона, длительности прохода подобраны по открытому приложению к исследованию в Пекине. Сценарные результаты относятся к этой перенесённой калибровке. [Источники и снимки](data/raw/lw6/SOURCES.md), [отчёт](reports/lw6.md), [сырые результаты прогонов](experiments/lw6/sweep_runs.csv).
+
+Из корня репозитория на Python 3.12:
+
+```sh
+python -m pip install -r requirements.txt
+python clean.py
+python fit_inputs.py
+python verify.py
+python des_model.py --strategy C --gates 3 3 --seed 4101
+python sweep.py --replications 40
+```
+
+В командной строке A, B и C соответствуют А, Б и В в отчёте. Для одного прогона `--trace trace.json` сохраняет переходы пассажиров и обе отметки каждого исхода. [Консольные результаты проверок](reports/lw6_verification.txt), [вывод подбора](reports/lw6_fit.txt), [вывод перебора](reports/lw6_sweep.txt).

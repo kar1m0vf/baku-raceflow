@@ -1,0 +1,29 @@
+Baku RaceFlow — 40 paired seeds 4101–4140, 640 simulations, 95% Student intervals around per-run means
+profile      gates/stn rule     viewer p90, min        coverage, %    ordinary p90, min
+mean                 1    A        41.37 ± 0.11        23.35 ± 0.27        59.84 ± 0.68
+mean                 1    B        37.55 ± 0.13        54.20 ± 0.30        66.37 ± 0.30
+mean                 1    C        41.57 ± 0.07        48.71 ± 0.39        59.77 ± 0.38
+mean                 2    A        41.95 ± 0.06        66.22 ± 0.43        49.88 ± 0.19
+mean                 2    B        33.40 ± 0.23       100.00 ± 0.00        28.52 ± 0.25
+mean                 2    C        26.56 ± 0.16       100.00 ± 0.00        21.09 ± 0.22
+mean                 3    A        26.00 ± 0.15       100.00 ± 0.00        19.77 ± 0.18
+mean                 3    B        15.90 ± 0.08       100.00 ± 0.00         8.32 ± 0.15
+mean                 3    C        18.93 ± 0.09       100.00 ± 0.00        12.09 ± 0.14
+mean                 4    A        15.06 ± 0.12       100.00 ± 0.00         8.29 ± 0.13
+mean                 4    B        14.77 ± 0.05       100.00 ± 0.00         1.91 ± 0.10
+mean                 4    C        14.75 ± 0.10       100.00 ± 0.00         7.27 ± 0.11
+busy_day             3    A        29.01 ± 0.15       100.00 ± 0.00        22.97 ± 0.16
+busy_day             3    C        19.61 ± 0.12       100.00 ± 0.00        13.54 ± 0.17
+empirical            3    A        26.00 ± 0.16       100.00 ± 0.00        19.77 ± 0.18
+empirical            3    C        18.93 ± 0.09       100.00 ± 0.00        12.08 ± 0.14
+Busy-day rates come from 2025-10-25, another observed Boston input profile
+Empirical uses draws with replacement from the 40 open card service durations
+Paired C minus A (min, percentage points, min):
+  mean      n=1  0.19 ± 0.13   25.35 ± 0.20   -0.06 ± 0.69
+  mean      n=2  -15.40 ± 0.16   33.78 ± 0.43   -28.79 ± 0.19
+  mean      n=3  -7.07 ± 0.14   0.00 ± 0.00   -7.68 ± 0.16
+  mean      n=4  -0.32 ± 0.03   0.00 ± 0.00   -1.02 ± 0.06
+  busy_day  n=3  -9.40 ± 0.12   0.00 ± 0.00   -9.43 ± 0.14
+  empirical n=3  -7.08 ± 0.15   0.00 ± 0.00   -7.68 ± 0.17
+Individual run 4101 at n=3 for C:
+  viewer_p90_min=18.6500, viewer_coverage_pct=100.0000, ordinary_p90_min=12.0356

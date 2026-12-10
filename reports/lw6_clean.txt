@@ -1,0 +1,5 @@
+MBTA raw=123, clean=110, conflict_cells=3, identical_duplicate_rows=0, excluded_days=2025-09-20
+MBTA zero and overnight time gaps: unavailable from aggregated counts; no gaps were reconstructed
+Wang S1 faregate records=80; card=40; code=40; ellipsis_rows=1; security and demographic columns excluded
+mbta_entries.json sha256=da878737e114071bf2a16cefa742bdcad8d39c7dc808571b3dc31af1f1f94528
+wang_2024_s1.docx sha256=db4f06c339e39d50cc33ebc973b7fa3a3c1f01002a317379f8d991c2f599d34e

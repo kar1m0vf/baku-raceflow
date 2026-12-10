@@ -1,0 +1,20 @@
+Baku RaceFlow — deterministic verification
+  t= 0.0  id=2  T01  entry
+  t= 0.0  id=2  T02  walking
+  t= 4.0  id=1  T01  entry
+  t= 4.0  id=1  T03  queued
+  t= 4.0  id=1  T05  in_gate
+  t= 5.0  id=2  T04  queued
+  t= 7.0  id=1  T07  passed
+  t= 7.0  id=1  T08  end
+  t= 7.0  id=2  T05  in_gate
+  t= 9.0  id=2  T07  passed
+  t= 9.0  id=2  T08  end
+V1 PASS   wait=2.000 min, passage=9.000, journal=11.000, timeout variant leaves at 6.000
+V2 PASS   5 = 5, one in each state at close
+V3 PASS   four simultaneous arrivals, all waits 0, grant order 1,2,3,4
+V4 PASS   starts=[0.0, 2.0, 5.0], exits=[2.0, 4.0, 7.0], waits=[0.0, 1.0, 0.0], mean=0.333333, p90=3.0
+V5 PASS   reference L=0.875000, lambda=0.375000, W=2.333333
+          600 arrivals L=0.676867, lambda=0.670768, W=1.009092, relative_error=0.000e+00
+Additional PASS   deadline 45/46, B ranks 2/4/7, and C scores 13/11 and 11/11
+5/5 Lab 4 checks passed
