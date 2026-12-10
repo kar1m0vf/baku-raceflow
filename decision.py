@@ -13,6 +13,8 @@ from weights import RANDOM_INDEX, calculate, read_matrix
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "experiments/lw8"
+DES_RUNS = ROOT / "experiments/lw6/sweep_runs.csv"
+ABM_RUNS = ROOT / "experiments/lw7/abm_runs.csv"
 BUDGET = 500
 CRITERIA = ("spectator_p90", "ordinary_queue_p90", "navigation_cost")
 JUDGMENTS = (
@@ -31,16 +33,16 @@ OPTIONS = (
 )
 
 
-def observations():
+def observations(des_runs=DES_RUNS, abm_runs=ABM_RUNS):
     data = {key: {} for key, *_ in OPTIONS}
     des = {(rule, count): key for key, rule, count, *_ in OPTIONS if rule != "ABM"}
-    with (ROOT / "experiments/lw6/sweep_runs.csv").open(encoding="utf-8", newline="") as f:
+    with des_runs.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             key = des.get((row["strategy"], int(row["gates_per_station"])))
             if row["profile"] == "mean" and key is not None:
                 data[key][int(row["seed"])] = [float(row[col]) for col in
                     ("viewer_p90_min", "ordinary_p90_min", "viewer_coverage_pct")]
-    with (ROOT / "experiments/lw7/abm_runs.csv").open(encoding="utf-8", newline="") as f:
+    with abm_runs.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             if row["config"] == "refresh=.5":
                 data["A5"][int(row["seed"])] = [float(row[col]) for col in
@@ -137,6 +139,8 @@ def mean_ci(values):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outdir", type=Path, default=OUT)
+    parser.add_argument("--des-runs", type=Path, default=DES_RUNS)
+    parser.add_argument("--abm-runs", type=Path, default=ABM_RUNS)
     args = parser.parse_args()
     names, comparisons = read_matrix(ROOT / "weights.csv")
     if names != list(CRITERIA):
@@ -145,7 +149,7 @@ def main():
     gm = np.exp(np.mean(np.log(comparisons), axis=1))
     gm /= gm.sum()
 
-    data = observations()
+    data = observations(args.des_runs, args.abm_runs)
     intervals = {key: [mean_ci(np.array(list(data[key].values()))[:, i]) for i in range(3)]
                  for key, *_ in OPTIONS}
     costs = {key: cost for key, _, _, cost, _ in OPTIONS}
