@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { simulate, stations, stationKeys, duration } = globalThis.raceFlowModel;
+  const { simulate, stationKeys, duration } = globalThis.raceFlowModel;
   const geometry = globalThis.raceFlowRoutes;
   const get = (id) => document.getElementById(id);
   const canvas = get("traffic");
@@ -11,8 +11,12 @@
   const play = get("play");
   const markers = Array.from(document.querySelectorAll("[data-station]"));
   const colors = { sahil: "#a4edc9", icheri: "#ffd587" };
-  const number = new Intl.NumberFormat("ru", { maximumFractionDigits: 1 });
-  const percent = new Intl.NumberFormat("ru", { style: "percent", maximumFractionDigits: 1 });
+  const { initialLanguage, rememberLanguage, applyLanguage } = globalThis.raceFlowLocales;
+  let language = initialLanguage();
+  let copy;
+  let number;
+  let percent;
+  let playbackStatus = "ready";
 
   let scenario;
   let selected = "sahil";
@@ -82,7 +86,7 @@
   }
 
   function minutes(value) {
-    return value === null ? "—" : number.format(value) + " мин";
+    return value === null ? "—" : number.format(value) + " " + copy.minute;
   }
 
   function paint() {
@@ -114,24 +118,29 @@
       const queue = counts[key].queue;
       if (queue) dot(point.x, point.y, 10 + Math.min(Math.sqrt(queue) * 3, 27), colors[key] + "52");
       dot(point.x, point.y, 9, colors[key], "#143a36");
-      get("label-" + key).textContent = queue + " в очереди";
+      get("label-" + key).textContent = copy.queue(number.format(queue));
     });
     dot(lines.sahil[0].x, lines.sahil[0].y, 8, "#ffffff", "#285044");
     timeline.value = position;
     get("clock").textContent = timecode(position) + " / " + timecode(duration);
 
     const current = counts[selected];
-    const text = "В пути " + current.walk + " · в очереди " + current.queue + " · прошли " + current.finished;
+    const text = copy.stationDetail(number.format(current.walk), number.format(current.queue), number.format(current.finished));
     if (text !== lastDetails) get("station-detail").textContent = text;
     lastDetails = text;
+  }
+
+  function renderPlayback() {
+    play.textContent = copy[playbackStatus === "running" ? "pause" : position >= duration ? "replay" : "start"];
+    get("play-status").textContent = copy[playbackStatus];
   }
 
   function stop(status) {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
     previous = null;
-    play.textContent = position >= duration ? "Повторить" : "Запустить";
-    get("play-status").textContent = status;
+    playbackStatus = status;
+    renderPlayback();
   }
 
   function update(timestamp) {
@@ -139,41 +148,45 @@
     previous = timestamp;
     paint();
     if (position < duration) frame = requestAnimationFrame(update);
-    else stop("Прогон завершён");
+    else stop("complete");
   }
 
   function loadScenario() {
     const policy = document.querySelector('input[name="strategy"]:checked').value;
     scenario = simulate(policy, Number(demand.value));
     position = 0;
-    stop("Готово к запуску");
+    stop("ready");
+    paintMetrics();
+    paint();
+  }
+
+  function paintMetrics() {
     const { spectatorP90, ordinaryP90, coverage, cost } = scenario.metrics;
-    get("demand-value").textContent = demand.value;
+    get("demand-value").textContent = number.format(Number(demand.value));
     get("spectator-metric").textContent = minutes(spectatorP90);
     get("ordinary-metric").textContent = minutes(ordinaryP90);
     get("coverage-metric").textContent = percent.format(coverage);
     get("cost-metric").textContent = number.format(cost) + " AZN";
-    paint();
   }
 
   play.addEventListener("click", () => {
     if (frame !== null) {
-      stop("Пауза");
+      stop("paused");
       return;
     }
     if (position >= duration) position = 0;
-    play.textContent = "Пауза";
-    get("play-status").textContent = "Идёт прогон";
+    playbackStatus = "running";
+    renderPlayback();
     frame = requestAnimationFrame(update);
   });
   timeline.addEventListener("input", () => {
     position = Number(timeline.value);
-    stop(position >= duration ? "Прогон завершён" : "Пауза");
+    stop(position >= duration ? "complete" : "paused");
     paint();
   });
   get("reset").addEventListener("click", () => {
     position = 0;
-    stop("Готово к запуску");
+    stop("ready");
     paint();
   });
   demand.addEventListener("input", loadScenario);
@@ -184,10 +197,32 @@
     marker.addEventListener("click", () => {
       selected = name;
       markers.forEach((item) => item.setAttribute("aria-pressed", item === marker));
-      get("station-name").textContent = stations[selected].name;
+      get("station-name").textContent = copy[selected];
       paint();
     });
   });
+  function renderLanguage() {
+    copy = applyLanguage(language);
+    number = new Intl.NumberFormat(language, { maximumFractionDigits: 1 });
+    percent = new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 1 });
+    get("station-name").textContent = copy[selected];
+    if (scenario) {
+      renderPlayback();
+      paintMetrics();
+      paint();
+    }
+  }
+
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (language !== button.dataset.language) {
+        language = button.dataset.language;
+        renderLanguage();
+      }
+      rememberLanguage(language);
+    });
+  });
+  renderLanguage();
   setPin(get("origin"), geometry.sahil[0]);
   loadScenario();
 })();
